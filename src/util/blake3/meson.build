@@ -5,7 +5,7 @@ files_blake3 = [
 ]
 blake3_defs = []
 
-is_windows = host_machine.system() == 'windows'
+is_windows = host_machine.system() in ['windows', 'cygwin']
 is_msvc = meson.get_compiler('c').get_id() == 'msvc'
 cpu_family = host_machine.cpu_family()
 
