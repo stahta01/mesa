@@ -124,8 +124,10 @@ stw_init(const struct stw_winsys *stw_winsys)
 {
    static struct stw_device stw_dev_storage;
 
+#if !defined(__MSYS__)
    if (debug_get_bool_option("WGL_DISABLE_ERROR_DIALOGS", false))
       debug_disable_win32_error_dialogs();
+#endif
 
    assert(!stw_dev);
 
