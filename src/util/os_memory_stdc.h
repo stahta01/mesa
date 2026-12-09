@@ -49,8 +49,8 @@
 
 #include <malloc.h>
 
-#define os_malloc_aligned(_size, _align) _aligned_malloc(_size, _align)
-#define os_free_aligned(_ptr) _aligned_free(_ptr)
+#define os_malloc_aligned(_size, _align) aligned_alloc(_size, _align)
+#define os_free_aligned(_ptr) free(_ptr)
 #define os_realloc_aligned(_ptr, _oldsize, _newsize, _alignment) _aligned_realloc(_ptr, _newsize, _alignment)
 
 #else
