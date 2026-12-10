@@ -35,7 +35,7 @@
 
 
 #define GL_GLEXT_PROTOTYPES
-#if defined(_WIN32) && !defined(__CYGWIN__)
+#if defined(__MSYS__) || defined(_WIN32) && !defined(__CYGWIN__)
 /* Prevent glheader.h from including <windows.h> by defining APIENTRY */
 #pragma push_macro("APIENTRY")
 #ifndef APIENTRY
@@ -44,10 +44,10 @@
 #include "GL/gl.h"
 #include "GL/glext.h"
 #pragma pop_macro("APIENTRY")
-#else /* !(defined(_WIN32) && !defined(__CYGWIN__)) */
+#else /* !(defined(__MSYS__) || defined(_WIN32) && !defined(__CYGWIN__)) */
 #include "GL/gl.h"
 #include "GL/glext.h"
-#endif /* defined(_WIN32) && !defined(__CYGWIN__) */
+#endif /* defined(__MSYS__) || defined(_WIN32) && !defined(__CYGWIN__) */
 
 /**
  * Define GL_API, GL_APICALL and GL_APIENTRY to avoid MSVC/MinGW warnings

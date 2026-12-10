@@ -31,11 +31,11 @@
  * Begin system-specific stuff.
  */
 
-#if defined(_WIN32) && !defined(__WIN32__) && !defined(__CYGWIN__)
+#if (defined(_WIN32) || defined(__MSYS__)) && !defined(__WIN32__)
 #define __WIN32__
 #endif
 
-#if defined(__WIN32__) && !defined(__CYGWIN__)
+#if defined(_WIN32) || defined(__MSYS__)
 #  define GLAPI extern
 #  if !defined(_WIN32_WCE) && !defined(__SCITECH_SNAP__)
      /* Win32 but not WinCE */
@@ -59,7 +59,7 @@
  * than "WIN32_LEAN_AND_MEAN" may include windows.h before
  * glut.h or gl.h.
  */
-#if defined(_WIN32) && !defined(APIENTRY) && !defined(__CYGWIN__)
+#if (defined(_WIN32) || defined(__MSYS__)) && !defined(APIENTRY)
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN 1
 #endif
