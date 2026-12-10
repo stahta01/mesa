@@ -52,7 +52,7 @@
 #define ZINK_USE_DMABUF
 #endif
 
-#if defined(ZINK_USE_DMABUF) && !defined(_WIN32)
+#if defined(ZINK_USE_DMABUF) && !(defined(_WIN32) || defined(__MSYS__))
 #include "drm-uapi/drm_fourcc.h"
 #else
 /* these won't actually be used */

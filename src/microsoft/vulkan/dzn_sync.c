@@ -30,7 +30,7 @@
 #include "util/macros.h"
 #include "util/os_time.h"
 
-#ifndef _WIN32
+#if !(defined(_WIN32) || defined(__MSYS__))
 #include <sys/eventfd.h>
 #include <libsync.h>
 #endif
@@ -63,7 +63,7 @@ dzn_sync_finish(struct vk_device *device,
 
    ID3D12Fence_Release(dsync->fence);
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
    if (dsync->export_handle)
       CloseHandle(dsync->export_handle);
 #endif
@@ -139,7 +139,7 @@ dzn_sync_wait(struct vk_device *device,
 {
    struct dzn_device *ddev = container_of(device, struct dzn_device, vk);
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
    HANDLE event = CreateEventA(NULL, false, false, NULL);
    if (event == NULL)
       return vk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
@@ -174,7 +174,7 @@ dzn_sync_wait(struct vk_device *device,
                                                               event))) {
       STACK_ARRAY_FINISH(fences);
       STACK_ARRAY_FINISH(values);
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
       CloseHandle(event);
 #else
       close(event_fd);
@@ -182,7 +182,7 @@ dzn_sync_wait(struct vk_device *device,
       return vk_error(device, VK_ERROR_OUT_OF_HOST_MEMORY);
    }
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
    DWORD timeout_ms;
    static const DWORD timeout_infinite = INFINITE;
 #else
@@ -200,7 +200,7 @@ dzn_sync_wait(struct vk_device *device,
       timeout_ms = (rel_timeout_ns / 1000000) + (rel_timeout_ns % 1000000 ? 1 : 0);
    }
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
    DWORD res =
       WaitForSingleObject(event, timeout_ms);
 
@@ -221,7 +221,7 @@ dzn_sync_wait(struct vk_device *device,
    return ret;
 }
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
 static VkResult
 dzn_sync_import_win32_handle(struct vk_device *device, struct vk_sync *sync,
                              HANDLE handle, LPCWSTR name)
@@ -325,7 +325,7 @@ const struct vk_sync_type dzn_sync_type = {
    .reset = dzn_sync_reset,
    .move = dzn_sync_move,
    .wait_many = dzn_sync_wait,
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
    .import_win32_handle = dzn_sync_import_win32_handle,
    .export_win32_handle = dzn_sync_export_win32_handle,
    .set_win32_export_params = dzn_sync_prep_win32_export,

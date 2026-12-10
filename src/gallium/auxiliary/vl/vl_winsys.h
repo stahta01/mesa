@@ -40,7 +40,7 @@ extern "C" {
 #include <X11/Xlib.h>
 #include <xcb/xcb.h>
 #endif
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
 #include <windows.h>
 #include <unknwn.h>
 #endif
@@ -105,7 +105,7 @@ static inline struct vl_screen *
 vl_kopper_screen_create_x11(void *display, int screen) { return NULL; };
 #endif
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
 struct vl_screen *vl_win32_screen_create(LUID *adapter);
 struct vl_screen *vl_win32_screen_create_from_d3d12_device(IUnknown* d3d12_device, struct sw_winsys* winsys);
 struct vl_screen *vl_kopper_screen_create_win32(LUID *adapter);

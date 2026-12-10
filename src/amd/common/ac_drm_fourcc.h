@@ -7,7 +7,7 @@
 #ifndef AC_DRM_FOURCC_H
 #define AC_DRM_FOURCC_H
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
 #include <stdint.h>
 typedef uint64_t __u64;
 #define DRM_FORMAT_MOD_VENDOR_NONE    0

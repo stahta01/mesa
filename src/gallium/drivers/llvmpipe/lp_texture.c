@@ -61,7 +61,7 @@
 #include "frontend/sw_winsys.h"
 #include "git_sha1.h"
 
-#ifndef _WIN32
+#if !(defined(_WIN32) || defined(__MSYS__))
 #include "drm-uapi/drm_fourcc.h"
 #endif
 
@@ -1821,7 +1821,7 @@ llvmpipe_resource_get_param(struct pipe_screen *screen,
    case PIPE_RESOURCE_PARAM_LAYER_STRIDE:
       *value = lpr->img_stride[level];
       return true;
-#ifndef _WIN32
+#if !(defined(_WIN32) || defined(__MSYS__))
    case PIPE_RESOURCE_PARAM_MODIFIER:
       *value = lpr->dmabuf ? DRM_FORMAT_MOD_LINEAR : DRM_FORMAT_MOD_INVALID;
       return true;

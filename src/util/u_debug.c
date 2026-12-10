@@ -37,7 +37,7 @@
 #include <limits.h> /* CHAR_BIT */
 #include <ctype.h> /* isalnum */
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
 #include <windows.h>
 #include <stdlib.h>
 #endif

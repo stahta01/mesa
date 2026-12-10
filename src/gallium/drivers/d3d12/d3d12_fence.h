@@ -32,7 +32,7 @@
 constexpr uint64_t NsPerMs = 1000000;
 constexpr uint64_t MaxTimeoutInNs = (uint64_t)UINT_MAX * NsPerMs;
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__)
 inline void
 d3d12_fence_close_event(HANDLE event, int fd)
 {
