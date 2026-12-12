@@ -10,10 +10,16 @@ shared_glapi_mapi_tmp_h = custom_target(
   capture : true,
 )
 
+_glapi_c_args = []
+if with_platform_windows or host_machine.system() == 'cygwin'
+  _glapi_c_args += ['-D_GLAPI_DLL_EXPORTS']
+endif
+
 libglapi = static_library(
   'glapi',
   ['core.c', shared_glapi_mapi_tmp_h],
   c_args : [
+    _glapi_c_args,
     c_msvc_compat_args,
     '-DMAPI_MODE_SHARED_GLAPI',
     gcc_lto_quirk,

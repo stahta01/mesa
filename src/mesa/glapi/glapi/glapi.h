@@ -56,6 +56,12 @@ extern "C" {
 
 #ifdef _WIN32
 #  define _GLAPI_EXPORT
+#  elif defined(__MSYS__)
+#    ifdef _GLAPI_DLL_EXPORTS
+#      define _GLAPI_EXPORT __declspec(dllexport)
+#    else
+#      define _GLAPI_EXPORT
+#    endif
 #elif defined(__GNUC__)
 #  define _GLAPI_EXPORT __attribute__((visibility("default")))
 #else
