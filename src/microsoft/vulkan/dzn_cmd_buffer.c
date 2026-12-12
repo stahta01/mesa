@@ -4336,7 +4336,7 @@ dzn_CmdCopyImage2(VkCommandBuffer commandBuffer,
          ID3D12Device1_GetCopyableFootprints(dev, &src->desc,
                                              0, 1, 0,
                                              NULL, NULL, NULL,
-                                             &region_size);
+                                             (UINT64 *)&region_size);
          max_size = MAX2(max_size, region_size * region->extent.depth);
       }
 

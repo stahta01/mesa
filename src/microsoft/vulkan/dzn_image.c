@@ -186,7 +186,7 @@ dzn_image_create(struct dzn_device *device,
       };
       D3D12_PLACED_SUBRESOURCE_FOOTPRINT footprint;
       uint64_t size = 0;
-      ID3D12Device1_GetCopyableFootprints(device->dev, &tmp_desc, 0, 1, 0, &footprint, NULL, NULL, &size);
+      ID3D12Device1_GetCopyableFootprints(device->dev, &tmp_desc, 0, 1, 0, &footprint, NULL, NULL, (UINT64 *)&size);
 
       image->linear.row_stride = footprint.Footprint.RowPitch;
       image->linear.size = size;
@@ -968,7 +968,7 @@ dzn_GetImageSubresourceLayout(VkDevice _device,
                                          0, // base-offset?
                                          &footprint,
                                          &num_rows, &row_size,
-                                         &total_size);
+                                         (UINT64 *)&total_size);
 
       layout->offset = footprint.Offset;
       layout->rowPitch = footprint.Footprint.RowPitch;

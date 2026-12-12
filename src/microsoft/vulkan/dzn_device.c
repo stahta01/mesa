@@ -514,7 +514,7 @@ dzn_physical_device_cache_caps(struct dzn_physical_device *pdev)
       return false;
 
    uint64_t ts_freq = 0;
-   HRESULT hr = ID3D12CommandQueue_GetTimestampFrequency(cmdqueue, &ts_freq);
+   HRESULT hr = ID3D12CommandQueue_GetTimestampFrequency(cmdqueue, (UINT64 *)&ts_freq);
    ID3D12CommandQueue_Release(cmdqueue);
    if (FAILED(hr) || !ts_freq)
       return false;

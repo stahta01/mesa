@@ -168,7 +168,7 @@ dzn_sync_wait(struct vk_device *device,
 
    if (FAILED(ID3D12Device1_SetEventOnMultipleFenceCompletion(ddev->dev,
                                                               fences,
-                                                              values,
+                                                              (UINT64 *)values,
                                                               wait_count,
                                                               flags,
                                                               event))) {
